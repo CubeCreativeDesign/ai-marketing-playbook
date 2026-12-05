@@ -70,11 +70,24 @@ WARN_TERMS = [
     "more than ever", "buckle up", "without further ado", "rest assured", "look no further",
     "take it to the next level", "next level", "elevate your", "the secret sauce", "the key takeaway",
     "a game changer", "stay ahead of the curve", "ever-changing", "it goes without saying", "needless to say",
+    # 2026-12-05 (Chad), from marketingskills copywriting/references/ai-tells.md (MIT): self-narration
+    "here's why this matters", "this is where it gets interesting", "let me be clear", "here's what nobody tells you",
+    "let's break this down", "let's break it down", "think of it as", "we get it",
+    # marketing phrases
+    "say goodbye to", "unleash the power", "unlock the power", "reimagined", "redefined", "transform the way",
+    "you deserve", "the future of", "all-in-one", "everything you need to", "effortless", "in just a few clicks",
+    "join thousands", "boasts", "supercharge", "world-class", "best-in-class",
+    # empty intensifiers
+    "truly", "genuinely", "incredibly", "literally",
 ]
 WARN_PATTERNS = [
     ("it's not X, it's Y", re.compile(r"\b(?:it's|it is|this is|that's|that is)\s+not\s+(?:just\s+)?(?:about\s+)?[^.;!?]{1,60}?[,;:—-]\s*(?:it's|it is|this is|that's)\b", re.I)),
     ("this isn't X. It's Y.", re.compile(r"\b(?:this|that|it)\s+(?:isn't|is not|wasn't|was not)\s+(?:just\s+)?(?:about\s+)?[^.!?]{1,60}[.!]\s+(?:it's|it is|it was)\b", re.I)),
     ("rhetorical 'The result?'", re.compile(r"\bthe\s+(?:result|answer|catch|kicker|truth|takeaway|upshot|bottom line)\?", re.I)),
+    # 2026-12-05, marketingskills ai-tells.md (MIT)
+    ("negation list 'No X, no Y, no Z'", re.compile(r"\bno\s+[\w'-]+(?:\s+[\w'-]+){0,2}(?:,|\.)\s+no\s+[\w'-]+(?:\s+[\w'-]+){0,2}(?:,|\.)\s+(?:and\s+|or\s+)?no\s+[\w'-]+", re.I)),
+    ("colon reveal 'The best part:'", re.compile(r"(?:^|[.!?]\s+)(?:the|here's the)\s+(?:best part|kicker|thing|catch|secret|twist|good news|bad news|reality|real problem|short answer)\s*:", re.I)),
+    ("'Not because X. Because Y.'", re.compile(r"\bnot because\b[^.!?]{1,80}[.!?]\s+because\b", re.I)),
 ]
 STOCK_HEADINGS = {
     "conclusion", "in conclusion", "final thoughts", "key takeaways", "takeaways", "wrapping up", "wrap-up",
@@ -232,7 +245,8 @@ def writer_rules() -> str:
         "turn0search, utm_source=chatgpt.com. Link the source URL itself.",
         "- Warning, avoid: " + q(WARN_TERMS) + ".",
         "- Warning, avoid these shapes: \"it's not X, it's Y\"; \"This isn't X. It's Y.\"; a one-word rhetorical question "
-        "such as \"The result?\" or \"The catch?\".",
+        "such as \"The result?\" or \"The catch?\"; \"No X, no Y, no Z\" lists; a colon reveal such as \"The best part:\"; "
+        "\"Not because X. Because Y.\"",
         "- Warning, never use a stock heading: " + q(sorted(STOCK_HEADINGS)) + ". Write a heading that says what the section proves.",
         "- Warning: no more than 1 \"A, B and C\" list per 100 words. Use 2 or 4 items when that's what the facts are.",
         "- Warning: no more than 10 \"**Label:** text\" bullets in a post. Keep them for lists of real named items.",
