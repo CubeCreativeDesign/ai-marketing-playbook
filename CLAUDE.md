@@ -66,5 +66,5 @@ ai-marketing-playbook/
 ## Before Every Commit
 This repo is public. Before you commit:
 1. Grep for internal paths and names: home-directory paths, private repo names, client names, staff names, API keys, and cloud-drive links. Expect zero hits inside template folders.
-2. Run `gitleaks dir .` and expect "no leaks found".
+2. Run `gitleaks detect --no-git --source .` and expect "no leaks found".
 3. Check that every relative link and every file path a stage file cites exists.

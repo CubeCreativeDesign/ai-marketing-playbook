@@ -23,7 +23,7 @@ Owner: `yoderman94`. Collaborator with push access: `CubeCreativeDesign`.
 | Fresh clone | All folders arrive, including empty `output/` and `research/` in both pipelines. |
 | b2b folder copied out on its own | `scripts/doctor.sh` exits 0. `scripts/qc.sh` runs on a sample draft. |
 | Links | Every relative link and every file path a stage file cites resolves. External links in the README, getting-started and projects return 200. |
-| Scrub | The internal-name and client-name grep has 0 hits. `gitleaks dir .` finds no leaks. |
+| Scrub | The internal-name and client-name grep has 0 hits. `gitleaks detect --no-git --source .` finds no leaks. |
 | Old repo | `CubeCreativeDesign/b2b-blog-pipeline-template` is archived. Its README points here. |
 
 Not verified: a Cowork run of the schools pipeline, and a full b2b Stage 0-11 run from inside this repo. The b2b 2.0.0 release test passed Stages 0-10 from a fresh clone; a live Gemini Deep Research pass and Stage 11 (AI covers) have never run from the template. The b2b content is unchanged from its 2.0.0 release test except the SearXNG engine set (2.0.1) and the move (2.0.2).
@@ -41,4 +41,4 @@ Not verified: a Cowork run of the schools pipeline, and a full b2b Stage 0-11 ru
 - Both pipelines are forks of production pipelines that keep changing. Fixes don't flow here on their own. Port worthwhile changes by hand and log them in the folder's changelog.
 
 ## Before every commit
-Run the deny-list grep and `gitleaks dir .` (see CLAUDE.md). The repo is public, so every push needs the owner's OK. The owner runs the push.
+Run the deny-list grep and `gitleaks detect --no-git --source .` (see CLAUDE.md). The repo is public, so every push needs the owner's OK. The owner runs the push.
